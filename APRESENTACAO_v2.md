@@ -200,13 +200,7 @@ Além disso, a API recebe uma **função fábrica de assinantes** (`fabrica_assi
 
 **Observação.** É uma fábrica simples (método de fábrica estático e função fábrica), e não o Factory Method clássico do GoF, que usa uma hierarquia de criadores.
 
-### 2.6 Como distinguir padrões parecidos
-
-| | Muda a interface? | Intenção | No Broker |
-|---|---|---|---|
-| Adapter | Sim: converte uma interface em outra | Compatibilizar o incompatível | `AssinanteWebhook` converte HTTP no contrato `Assinante` |
-| Proxy | Não: mesma interface do objeto real | Representar um objeto em outro lugar | `ClienteHttpBroker` representa o Broker remoto |
-| Facade | Cria uma interface nova e mais simples | Esconder a complexidade de um subsistema | `Broker` esconde tópicos, filas e tentativas |
+### 2.6 Relações das estruturas
 
 | | Quem conhece quem | No projeto |
 |---|---|---|
