@@ -28,13 +28,13 @@ flowchart LR
 
 ### 1.1 Por que não as outras arquiteturas
 
-| Alternativa | O que é | Por que não neste projeto |
+| Alternativa | Por que não neste projeto |
 |---|---|---|
-| REST ponto a ponto | Cada aplicação chama diretamente as outras por HTTP | Cada uma precisaria conhecer endereço e formato de todas as demais, e se uma cai, quem chamou falha ou trava. No Broker, o publicador só conhece o Broker. Usamos HTTP e JSON apenas como transporte e como interface do Broker, não como arquitetura de integração |
-| SPA | Aplicação web de interface em que o navegador carrega uma página e atualiza o conteúdo sozinho | É uma arquitetura de front-end para aplicações com usuário final. O Broker é um serviço de back-end cujo papel é integrar aplicações. O painel é uma página única de acompanhamento, mas é um recurso auxiliar: a lógica fica no servidor, e a página só consulta a API e exibe |
-| MVC | Separa modelo, visão e controlador em aplicações com interface | O Broker não tem visões: responde JSON. A organização é por responsabilidade (`comum`, `servidor`, `cliente`, `api`), e a API apenas traduz HTTP em chamadas ao núcleo |
-| Pedido e resposta (RPC) pelo Broker | Quem pede espera a resposta de uma aplicação específica | Chegou a ser modelado e foi retirado após o retorno do professor. Prende o solicitante ao destino: se o destino está fora do ar, ele fica esperando |
-| Banco de dados compartilhado | As aplicações trocam informação por uma base comum | Acopla todas as equipes ao mesmo esquema e fere a regra de que cada aplicação é dona dos seus dados |
+| REST ponto a ponto | Cada uma precisaria conhecer endereço e formato de todas as demais, e se uma cai, quem chamou falha ou trava. No Broker, o publicador só conhece o Broker. Usamos HTTP e JSON apenas como transporte e como interface do Broker, não como arquitetura de integração |
+| SPA | É uma arquitetura de front-end para aplicações com usuário final. O Broker é um serviço de back-end cujo papel é integrar aplicações. O painel é uma página única de acompanhamento, mas é um recurso auxiliar: a lógica fica no servidor, e a página só consulta a API e exibe |
+| MVC  | O Broker não tem visões: responde JSON. A organização é por responsabilidade (`comum`, `servidor`, `cliente`, `api`), e a API apenas traduz HTTP em chamadas ao núcleo |
+| Pedido e resposta (RPC) pelo Broker | Chegou a ser modelado e foi retirado após o retorno do professor. Prende o solicitante ao destino: se o destino está fora do ar, ele fica esperando |
+| Banco de dados compartilhado  | Acopla todas as equipes ao mesmo esquema e fere a regra de que cada aplicação é dona dos seus dados |
 
 A comparação com um broker pronto (RabbitMQ) está na seção 3.
 
