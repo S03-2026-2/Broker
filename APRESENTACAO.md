@@ -254,18 +254,3 @@ O RabbitMQ é um broker maduro, baseado em AMQP e usado em Python com a bibliote
 - HTTP é o denominador comum: a outra equipe só precisa de uma rota que aceite POST.
 - Em um sistema real, a escolha seria o RabbitMQ, pela persistência e pela alta disponibilidade.
 
-## 4. Perguntas prováveis
-
-**Isso é mesmo um Adapter?** Sim. O núcleo espera `Assinante.receber(Mensagem)`, e o que existe do outro lado é um endpoint HTTP que recebe JSON e responde com um status. O `AssinanteWebhook` traduz nas duas direções (objeto em JSON, status em exceção). Sem ele, o núcleo teria de conhecer HTTP.
-
-**Por que não SPA?** SPA é uma arquitetura de front-end para aplicações com interface de usuário. O Broker é um serviço de integração, sem usuário final. O painel é uma página única, mas auxiliar: só consulta a API e exibe.
-
-**Por que não usar REST entre as aplicações?** Porque isso criaria dependência direta entre todas elas. Usamos REST (HTTP e JSON) como forma de falar com o Broker, e o Broker é quem desacopla as aplicações entre si.
-
-**Qual a diferença entre Observer e publish/subscribe?** No Observer, o sujeito conhece seus observadores, dentro de um processo. No publish/subscribe há um intermediário e quem publica não conhece quem recebe. O `Topico` e o `Assinante` são o Observer, e o Broker, como um todo, é o publish/subscribe.
-
-**Por que Facade, e não Mediator?** As classes internas (`Topico`, `Assinatura`, `Fila`) não conhecem o `Broker`, e ele apenas simplifica o acesso a elas, o que é característico do Facade. O papel de mediador entre as aplicações é da arquitetura, o MOM.
-
-**Se o assinante falha?** O Broker registra a falha, mantém a mensagem na fila da assinatura e tenta de novo, até 3 vezes. Esgotadas as tentativas, ela vai para a fila de erros com o motivo, e pode ser reprocessada só para o assinante que falhou.
-
-**A mensagem nunca se perde?** Enquanto o Broker está no ar, a entrega é "pelo menos uma vez". Se ele for reiniciado, o que está em memória se perde, e é por isso que, em um sistema real, usaríamos um broker com persistência.
